@@ -1,9 +1,7 @@
-/*
- * Copyright (c) 2024 Tiny Tapeout LTD
- * SPDX-License-Identifier: Apache-2.0
- * Author: Uri Shaked
+/* 128x128, 1-bpp headphone cat sprite.
+ * Packed 8 horizontal pixels per byte; bit 0 is the leftmost pixel.
+ * Generated from the supplied image; dark/gray pixels become 1.
  */
-
 `default_nettype none
 
 module bitmap_rom (
@@ -11,8 +9,7 @@ module bitmap_rom (
     input wire [6:0] y,
     output wire pixel
 );
-
-  reg [7:0] mem[2047:0];
+  reg [7:0] mem [0:2047];
   initial begin
     mem[0] = 8'h00;
     mem[1] = 8'h00;
@@ -307,7 +304,7 @@ module bitmap_rom (
     mem[290] = 8'h00;
     mem[291] = 8'h00;
     mem[292] = 8'hff;
-    mem[293] = 8'h00;
+    mem[293] = 8'h01;
     mem[294] = 8'h00;
     mem[295] = 8'h00;
     mem[296] = 8'h00;
@@ -450,7 +447,7 @@ module bitmap_rom (
     mem[433] = 8'h00;
     mem[434] = 8'h00;
     mem[435] = 8'he0;
-    mem[436] = 8'h07;
+    mem[436] = 8'h0f;
     mem[437] = 8'h00;
     mem[438] = 8'h00;
     mem[439] = 8'hfc;
@@ -504,7 +501,7 @@ module bitmap_rom (
     mem[487] = 8'hff;
     mem[488] = 8'hff;
     mem[489] = 8'hff;
-    mem[490] = 8'h7f;
+    mem[490] = 8'hff;
     mem[491] = 8'h00;
     mem[492] = 8'h00;
     mem[493] = 8'h00;
@@ -596,7 +593,7 @@ module bitmap_rom (
     mem[579] = 8'h00;
     mem[580] = 8'h00;
     mem[581] = 8'hf8;
-    mem[582] = 8'h03;
+    mem[582] = 8'h07;
     mem[583] = 8'h00;
     mem[584] = 8'h00;
     mem[585] = 8'h00;
@@ -612,7 +609,7 @@ module bitmap_rom (
     mem[595] = 8'h00;
     mem[596] = 8'h00;
     mem[597] = 8'hfc;
-    mem[598] = 8'h01;
+    mem[598] = 8'h03;
     mem[599] = 8'h00;
     mem[600] = 8'h00;
     mem[601] = 8'h00;
@@ -628,12 +625,12 @@ module bitmap_rom (
     mem[611] = 8'h00;
     mem[612] = 8'h00;
     mem[613] = 8'hfe;
-    mem[614] = 8'h00;
+    mem[614] = 8'h01;
     mem[615] = 8'h00;
     mem[616] = 8'h00;
     mem[617] = 8'h00;
     mem[618] = 8'h00;
-    mem[619] = 8'he0;
+    mem[619] = 8'hf0;
     mem[620] = 8'h0f;
     mem[621] = 8'h00;
     mem[622] = 8'h00;
@@ -655,7 +652,7 @@ module bitmap_rom (
     mem[638] = 8'h00;
     mem[639] = 8'h00;
     mem[640] = 8'h00;
-    mem[641] = 8'hf0;
+    mem[641] = 8'hf8;
     mem[642] = 8'h71;
     mem[643] = 8'h00;
     mem[644] = 8'h80;
@@ -675,7 +672,7 @@ module bitmap_rom (
     mem[658] = 8'hf0;
     mem[659] = 8'h00;
     mem[660] = 8'hc0;
-    mem[661] = 8'h0f;
+    mem[661] = 8'h1f;
     mem[662] = 8'hfc;
     mem[663] = 8'h00;
     mem[664] = 8'h00;
@@ -730,7 +727,7 @@ module bitmap_rom (
     mem[713] = 8'h00;
     mem[714] = 8'h00;
     mem[715] = 8'h00;
-    mem[716] = 8'hf8;
+    mem[716] = 8'hfc;
     mem[717] = 8'h00;
     mem[718] = 8'h00;
     mem[719] = 8'h00;
@@ -779,7 +776,7 @@ module bitmap_rom (
     mem[762] = 8'he0;
     mem[763] = 8'h01;
     mem[764] = 8'hf0;
-    mem[765] = 8'h00;
+    mem[765] = 8'h01;
     mem[766] = 8'h00;
     mem[767] = 8'h00;
     mem[768] = 8'h00;
@@ -808,14 +805,14 @@ module bitmap_rom (
     mem[791] = 8'h1f;
     mem[792] = 8'h00;
     mem[793] = 8'h00;
-    mem[794] = 8'hfe;
+    mem[794] = 8'hff;
     mem[795] = 8'h1f;
     mem[796] = 8'hf0;
     mem[797] = 8'h01;
     mem[798] = 8'h00;
     mem[799] = 8'h00;
     mem[800] = 8'h00;
-    mem[801] = 8'hf0;
+    mem[801] = 8'hf8;
     mem[802] = 8'hf1;
     mem[803] = 8'he3;
     mem[804] = 8'hff;
@@ -837,7 +834,7 @@ module bitmap_rom (
     mem[820] = 8'hff;
     mem[821] = 8'h3f;
     mem[822] = 8'h00;
-    mem[823] = 8'h3e;
+    mem[823] = 8'h7e;
     mem[824] = 8'h00;
     mem[825] = 8'he0;
     mem[826] = 8'hff;
@@ -917,7 +914,7 @@ module bitmap_rom (
     mem[900] = 8'hff;
     mem[901] = 8'h03;
     mem[902] = 8'h00;
-    mem[903] = 8'hd8;
+    mem[903] = 8'hf8;
     mem[904] = 8'hff;
     mem[905] = 8'h1f;
     mem[906] = 8'h00;
@@ -937,7 +934,7 @@ module bitmap_rom (
     mem[920] = 8'hff;
     mem[921] = 8'h07;
     mem[922] = 8'h00;
-    mem[923] = 8'hf0;
+    mem[923] = 8'hf8;
     mem[924] = 8'hc0;
     mem[925] = 8'h03;
     mem[926] = 8'h00;
@@ -953,7 +950,7 @@ module bitmap_rom (
     mem[936] = 8'hc7;
     mem[937] = 8'h01;
     mem[938] = 8'h00;
-    mem[939] = 8'hf0;
+    mem[939] = 8'hf8;
     mem[940] = 8'hc0;
     mem[941] = 8'h03;
     mem[942] = 8'h00;
@@ -969,14 +966,14 @@ module bitmap_rom (
     mem[952] = 8'he7;
     mem[953] = 8'h01;
     mem[954] = 8'h00;
-    mem[955] = 8'hf0;
+    mem[955] = 8'hf8;
     mem[956] = 8'he0;
     mem[957] = 8'h03;
     mem[958] = 8'h00;
     mem[959] = 8'h00;
     mem[960] = 8'h00;
     mem[961] = 8'h00;
-    mem[962] = 8'hc0;
+    mem[962] = 8'he0;
     mem[963] = 8'hff;
     mem[964] = 8'h7f;
     mem[965] = 8'h00;
@@ -996,7 +993,7 @@ module bitmap_rom (
     mem[979] = 8'hff;
     mem[980] = 8'h7f;
     mem[981] = 8'h00;
-    mem[982] = 8'h80;
+    mem[982] = 8'hc0;
     mem[983] = 8'he7;
     mem[984] = 8'hfb;
     mem[985] = 8'h00;
@@ -1012,7 +1009,7 @@ module bitmap_rom (
     mem[995] = 8'hff;
     mem[996] = 8'h3f;
     mem[997] = 8'h00;
-    mem[998] = 8'hc0;
+    mem[998] = 8'he0;
     mem[999] = 8'hf3;
     mem[1000] = 8'h79;
     mem[1001] = 8'h00;
@@ -1030,7 +1027,7 @@ module bitmap_rom (
     mem[1013] = 8'h00;
     mem[1014] = 8'he0;
     mem[1015] = 8'hfb;
-    mem[1016] = 8'h3c;
+    mem[1016] = 8'h7c;
     mem[1017] = 8'h00;
     mem[1018] = 8'h00;
     mem[1019] = 8'hfc;
@@ -1045,7 +1042,7 @@ module bitmap_rom (
     mem[1028] = 8'h1f;
     mem[1029] = 8'h00;
     mem[1030] = 8'he0;
-    mem[1031] = 8'h7d;
+    mem[1031] = 8'hfd;
     mem[1032] = 8'h3e;
     mem[1033] = 8'h00;
     mem[1034] = 8'h00;
@@ -1060,8 +1057,8 @@ module bitmap_rom (
     mem[1043] = 8'hff;
     mem[1044] = 8'h1f;
     mem[1045] = 8'h00;
-    mem[1046] = 8'h40;
-    mem[1047] = 8'h3c;
+    mem[1046] = 8'hc0;
+    mem[1047] = 8'h7c;
     mem[1048] = 8'h1f;
     mem[1049] = 8'h00;
     mem[1050] = 8'h00;
@@ -1077,7 +1074,7 @@ module bitmap_rom (
     mem[1060] = 8'h1f;
     mem[1061] = 8'h00;
     mem[1062] = 8'h00;
-    mem[1063] = 8'h18;
+    mem[1063] = 8'h3c;
     mem[1064] = 8'h0f;
     mem[1065] = 8'h00;
     mem[1066] = 8'h80;
@@ -1115,7 +1112,7 @@ module bitmap_rom (
     mem[1098] = 8'he0;
     mem[1099] = 8'hff;
     mem[1100] = 8'hff;
-    mem[1101] = 8'h3f;
+    mem[1101] = 8'h7f;
     mem[1102] = 8'h00;
     mem[1103] = 8'h00;
     mem[1104] = 8'h00;
@@ -1160,7 +1157,7 @@ module bitmap_rom (
     mem[1143] = 8'h00;
     mem[1144] = 8'h00;
     mem[1145] = 8'h00;
-    mem[1146] = 8'he0;
+    mem[1146] = 8'hf0;
     mem[1147] = 8'hff;
     mem[1148] = 8'hff;
     mem[1149] = 8'hff;
@@ -1219,7 +1216,7 @@ module bitmap_rom (
     mem[1202] = 8'h80;
     mem[1203] = 8'hff;
     mem[1204] = 8'h0f;
-    mem[1205] = 8'h00;
+    mem[1205] = 8'h02;
     mem[1206] = 8'h00;
     mem[1207] = 8'h00;
     mem[1208] = 8'h00;
@@ -1458,8 +1455,8 @@ module bitmap_rom (
     mem[1441] = 8'h00;
     mem[1442] = 8'h00;
     mem[1443] = 8'h00;
-    mem[1444] = 8'hfc;
-    mem[1445] = 8'h00;
+    mem[1444] = 8'hfe;
+    mem[1445] = 8'h80;
     mem[1446] = 8'h00;
     mem[1447] = 8'h00;
     mem[1448] = 8'h80;
@@ -1474,7 +1471,7 @@ module bitmap_rom (
     mem[1457] = 8'h00;
     mem[1458] = 8'h00;
     mem[1459] = 8'h00;
-    mem[1460] = 8'hf8;
+    mem[1460] = 8'hfc;
     mem[1461] = 8'h00;
     mem[1462] = 8'h00;
     mem[1463] = 8'h00;
@@ -1617,13 +1614,13 @@ module bitmap_rom (
     mem[1600] = 8'h00;
     mem[1601] = 8'h00;
     mem[1602] = 8'h00;
-    mem[1603] = 8'he0;
+    mem[1603] = 8'hf0;
     mem[1604] = 8'h0f;
     mem[1605] = 8'h00;
-    mem[1606] = 8'h0e;
+    mem[1606] = 8'h8e;
     mem[1607] = 8'h03;
     mem[1608] = 8'h00;
-    mem[1609] = 8'h00;
+    mem[1609] = 8'h80;
     mem[1610] = 8'h1f;
     mem[1611] = 8'h00;
     mem[1612] = 8'h00;
@@ -1685,7 +1682,7 @@ module bitmap_rom (
     mem[1668] = 8'h00;
     mem[1669] = 8'h00;
     mem[1670] = 8'hce;
-    mem[1671] = 8'h00;
+    mem[1671] = 8'h01;
     mem[1672] = 8'h00;
     mem[1673] = 8'hc0;
     mem[1674] = 8'h07;
@@ -2064,9 +2061,8 @@ module bitmap_rom (
     mem[2047] = 8'h00;
   end
 
-  wire [10:0] addr = {y[6:0], x[6:3]};
-  assign pixel = mem[addr][x&7];
-
+  wire [10:0] addr = {y, x[6:3]};
+  assign pixel = mem[addr][x[2:0]];
 endmodule
 
 `default_nettype wire
